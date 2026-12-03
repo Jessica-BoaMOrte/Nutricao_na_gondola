@@ -1,0 +1,6 @@
+# dados gerados ao usar o sistema (contas, envios, fotos): não publicar
+data/db/
+assets/img/envios/
+assets/img/perfis/
+__pycache__/
+*.pyc

@@ -1,0 +1,167 @@
+
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta
+        name="description"
+        content="Projeto acadêmico de educação alimentar com informações nutricionais e receitas saudáveis."
+    >
+
+    <title>Início | Nutrição na Gôndola</title>
+
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="css/presentation.css">
+    <link rel="stylesheet" href="css/acessibilidade.css">
+    <link rel="stylesheet" href="css/acessibilidade-widget.css">
+</head>
+
+<body>
+
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+
+    <header class="top">
+        <div class="wrap">
+
+            <a class="project-brand" href="index.html" aria-label="Nutrição na Gôndola — página inicial" aria-current="page">
+                <span class="brand-symbol" aria-hidden="true">✳</span>
+
+                <span>
+                    <strong>Nutrição na Gôndola</strong>
+                    <small>Projeto de educação alimentar</small>
+                </span>
+            </a>
+
+            <nav class="nav" aria-label="Navegação principal">
+                <a href="index.html#alimentos">Alimentos</a>
+                <a href="qrcodes.html">QR Codes</a>
+                <a href="sobre.html">Sobre nós</a>
+                <a href="login.html">Área acadêmica</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main id="conteudo" tabindex="-1">
+
+    <section class="hero">
+        <div class="wrap">
+
+            <span class="eyebrow">
+                Projeto de inovação e educação alimentar
+            </span>
+
+            <h1>
+                Conhecer seus alimentos é o primeiro passo para escolhas melhores.
+            </h1>
+
+            <p>
+                Descubra frutas, verduras e legumes, acompanhe conteúdos
+                nutricionais em revisão e explore receitas para o dia a dia.
+            </p>
+
+            <a class="cta" href="#alimentos">
+                Explorar alimentos <span aria-hidden="true">→</span>
+            </a>
+
+        </div>
+    </section>
+
+    <section class="wrap" aria-labelledby="como-funciona">
+
+        <h2 id="como-funciona" class="sr-only">Como funciona</h2>
+
+        <ol class="site-benefits">
+
+            <li class="benefit">
+                <h3 class="benefit-title"><span aria-hidden="true">01 · </span>Escolha o alimento</h3>
+                <p>
+                    Explore o catálogo de frutas, verduras e legumes.
+                </p>
+            </li>
+
+            <li class="benefit">
+                <h3 class="benefit-title"><span aria-hidden="true">02 · </span>Conheça mais</h3>
+                <p>
+                    Acesse conteúdos educativos preparados para revisão nutricional.
+                </p>
+            </li>
+
+            <li class="benefit">
+                <h3 class="benefit-title"><span aria-hidden="true">03 · </span>Escaneie na gôndola</h3>
+                <p>
+                    Use o QR Code para abrir a página no seu celular.
+                </p>
+            </li>
+
+        </ol>
+
+    </section>
+
+    <section id="alimentos" class="section wrap" tabindex="-1" aria-labelledby="titulo-alimentos">
+
+        <h2 id="titulo-alimentos">Explore os alimentos</h2>
+
+        <p class="muted">
+            Um catálogo em expansão, criado para conectar as gôndolas à informação.
+        </p>
+
+        <div class="filters" role="search" aria-label="Buscar e filtrar alimentos">
+
+            <div class="filter-field">
+                <label class="sr-only" for="search">Buscar alimento</label>
+                <input
+                    id="search"
+                    type="search"
+                    autocomplete="off"
+                    placeholder="Buscar banana, cenoura, couve..."
+                    aria-describedby="count"
+                >
+            </div>
+
+            <div class="filter-field">
+                <label class="sr-only" for="category">Filtrar por categoria</label>
+                <select id="category" aria-describedby="count">
+                    <option value="">Todas as categorias</option>
+                    <option>Frutas</option>
+                    <option>Verduras</option>
+                    <option>Legumes e hortaliças</option>
+                </select>
+            </div>
+
+        </div>
+
+        <p id="count" class="muted" role="status" aria-live="polite" aria-atomic="true">Carregando alimentos…</p>
+
+        <div id="catalog" class="grid"></div>
+
+    </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="wrap">
+
+            <strong>Nutrição na Gôndola</strong>
+
+            <p>
+                Projeto acadêmico de extensão • Faculdade de Ciências Médicas
+                da Santa Casa de São Paulo
+            </p>
+
+            <p>
+                Projeto acadêmico demonstrativo. Informações nutricionais
+                sujeitas à validação profissional.
+            </p>
+
+        </div>
+    </footer>
+
+    <script src="js/api.js" defer></script><script src="js/catalogo.js" defer></script><script src="js/app.js" defer></script><script src="js/acessibilidade.js" defer></script>
+
+    <script src="js/vlibras.js" defer></script>
+</body>
+</html>
