@@ -1,0 +1,71 @@
+/* =========================================================================
+   Acessibilidade — página principal (index.html)
+   Carregado só pelo index.html, depois de app.css e presentation.css.
+   Meta: WCAG 2.1 AA.
+   ========================================================================= */
+
+/* Texto só para leitores de tela (continua na árvore de acessibilidade) */
+.sr-only {
+    position: absolute !important;
+    width: 1px; height: 1px;
+    margin: -1px; padding: 0; border: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0); clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Link "Pular para o conteúdo": invisível até receber foco pelo teclado */
+.skip-link {
+    position: absolute; left: 12px; top: -80px; z-index: 100;
+    background: #004d2b; color: #fff;
+    padding: 12px 18px; border-radius: 0 0 10px 10px;
+    font-weight: 700; text-decoration: underline;
+}
+.skip-link:focus { top: 0; }
+
+/* Foco visível, com contraste ≥ 3:1 em fundo claro (verde-escuro) e escuro (branco/laranja-claro) */
+:focus-visible { outline: 3px solid #004d2b; outline-offset: 3px; }
+.hero :focus-visible { outline-color: #fff; }
+.footer :focus-visible { outline-color: #ffd9a8; }
+.skip-link:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+main:focus, #alimentos:focus { outline: none; }   /* destinos do "pular"/âncora: recebem foco, sem contorno gigante */
+
+/* Campos de busca e filtro: borda com ≥ 3:1 (WCAG 1.4.11) e envoltório do rótulo oculto */
+.filter-field { flex: 1; min-width: 200px; display: flex; }
+.filters input, .filters select { width: 100%; border-color: #6b7f72; }
+.filters input::placeholder { color: #586b5f; opacity: 1; }
+
+/* Contraste do texto pequeno da marca (era 4,3:1; agora 6,9:1) e tamanho legível */
+.project-brand small { color: #4a5f52; font-size: 12px; }
+
+/* Títulos dos passos ("Como funciona"): mesmo visual de antes, agora como <h3> de verdade */
+ol.site-benefits { list-style: none; padding: 0; margin: 35px 0 0; }
+.benefit-title { display: block; color: var(--green); font-size: 16px; font-weight: 700; margin: 0; }
+
+/* Alvos de toque/clique confortáveis (mín. 44 px de altura) */
+.nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; }
+.card-link { min-height: 44px; }
+.cta { min-height: 44px; }
+
+/* Não indicar o estado só pela cor: o link do menu em foco/hover também ganha sublinhado */
+.nav a:hover, .nav a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+
+/* O símbolo decorativo do fundo do hero não deve ser lido (alternativa vazia) */
+.hero:after { content: '✦' / ''; }
+
+/* Respeita quem pediu menos movimento no sistema */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    .card:hover, .cta:hover { transform: none; }
+    .card:hover .food-image { transform: none; }
+}
+
+/* Modo de alto contraste do Windows: mantém bordas e foco visíveis */
+@media (forced-colors: active) {
+    .card, .benefit, .filters input, .filters select { border: 1px solid CanvasText; }
+    :focus-visible { outline: 3px solid Highlight; }
+}
+
+/* Âncoras e foco não ficam escondidos atrás do cabeçalho fixo (WCAG 2.4.11) */
+#alimentos, #conteudo { scroll-margin-top: 92px; }
